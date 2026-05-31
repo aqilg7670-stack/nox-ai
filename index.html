@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NOX AI - by Danz</title>
+<style>
+:root{--bg:#000;--card:#110000;--t:#ffdddd;--p:#ef4444}
+*{margin:0;padding:0;box-sizing:border-box;font:14px 'Segoe UI',Arial,sans-serif}
+html,body{height:100%;background:#000;color:#ffdddd;overflow:hidden}
+
+body::before{
+  content:'';
+  position:fixed;
+  top:0;left:0;width:100%;height:100%;
+  background-image:
+    radial-gradient(#ffffff 1px,transparent 1px),
+    radial-gradient(#ff4444 1px,transparent 1px);
+  background-size:70px 70px, 140px 140px;
+  background-position:0 0, 35px 35px;
+  opacity:0.2;
+  z-index:0;
+  animation:stars 200s linear infinite;
+  pointer-events:none;
+}
+@keyframes stars{0%{transform:translate(0,0)}100%{transform:translate(-140px,-140px)}}
+
+.app{display:flex;flex-direction:column;height:100vh}
+
+.h{padding:12px;background:#000;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #ef4444;flex-shrink:0;z-index:10}
+.h h1{font-size:16px;font-weight:700;color:#ef4444;text-shadow:0 0 8px #ef4444}
+.owner{font-size:10px;color:#ff9999}
+.btn{background:0;border:0;color:#ef4444;font-size:22px;cursor:pointer}
+
+.w{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px;padding:20px;z-index:5}
+.logo{
+  width:60px;height:60px;
+  background:linear-gradient(135deg,#ef4444,#000);
+  border-radius:18px;border:2px solid #ef4444;
+  display:flex;align-items:center;justify-content:center;
+  font-size:32px;font-weight:bold;color:#fff;
+  box-shadow:0 0 30px rgba(239,68,68,0.7);
+}
+.w h2{font-size:18px;font-weight:600;color:#ef4444}
+.w p{font-size:12px;color:#ff9999}
+
+.sug{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;max-width:350px;z-index:5}
+.sug button{padding:12px;background:#110000;border:1px solid #ef4444;border-radius:12px;color:#ffdddd;cursor:pointer;text-align:left;font-size:13px}
+.sug button:active{background:#ef4444;color:#fff}
+
+.c{height:calc(100vh - 140px);overflow:auto;padding:15px 15px 70px 15px;display:none;flex-direction:column;gap:10px;z-index:5}
+.b{max-width:85%;padding:12px 14px;border-radius:18px;line-height:1.5;font-size:14px;color:#ffdddd}
+.u{background:#ef4444;align-self:flex-end;color:#fff}
+.ai{background:#110000;align-self:flex-start;border:1px solid #ef4444}
+
+.inp{padding:8px 12px;background:#000;border-top:2px solid #ef4444;display:none;gap:8px;position:fixed;bottom:0;left:0;right:0;z-index:20;height:60px;align-items:center}
+#t{flex:1;padding:10px 16px;border-radius:25px;border:2px solid #ef4444;background:#110000;color:#ffdddd;outline:0;font-size:14px;height:44px}
+#s{width:44px;height:44px;border-radius:50%;border:0;background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff;font-size:18px;cursor:pointer;flex-shrink:0}
+
+.pop{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#110000;padding:20px;border-radius:16px;border:2px solid #ef4444;display:none;z-index:1001;width:90%;max-width:320px}
+.pop.on{display:block}
+.pop h3{margin-bottom:10px;font-size:16px;color:#ef4444}
+.pop input{width:100%;padding:10px;margin:10px 0;background:#000;border:2px solid #ef4444;border-radius:10px;color:#ffdddd;outline:0}
+.pop button{width:100%;padding:10px;margin-top:8px;background:#ef4444;border:0;border-radius:10px;color:#fff;font-weight:600;cursor:pointer}
+.ov{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.85);display:none;z-index:999}
+.ov.on{display:block}
+
+.load{display:flex;gap:5px;padding:5px}
+.load span{width:6px;height:6px;background:#ef4444;border-radius:50%;animation:b 0.6s infinite}
+@keyframes b{0%,80%,100%{transform:scale(0)}40%{transform:scale(1)}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<div class="ov" id="ov" onclick="closeSet()"></div>
+<div class="pop" id="set">
+<h3>⚙️ Set API Key</h3>
+<input type="password" id="key" placeholder="gsk_xxx">
+<button onclick="saveKey()">Save & Start</button>
+<button onclick="closeSet()" style="background:#333">Cancel</button>
+</div>
+
+<div class="h">
+<div><h1>NOX AI</h1><div class="owner">by Danz | Rival Nova</div></div>
+<button class="btn" onclick="setting()">⚙️</button>
+</div>
+
+<div class="w" id="w">
+<div class="logo">X</div>
+<h2>NOX AI</h2>
+<p>Sistem Hack Aktif...</p>
+<div class="sug">
+<button onclick="q('Scan IP target')">🔍 Scan IP</button>
+<button onclick="q('Hack database')">💾 Hack DB</button>
+<button onclick="q('DDoS attack')">⚡ DDoS</button>
+<button onclick="q('Bypass firewall')">🔓 Bypass</button>
+</div>
+</div>
+
+<div class="c" id="c"></div>
+<div class="inp" id="inp">
+<input type="text" id="t" placeholder="Command: hack user...">
+<button id="s">➤</button>
+</div>
+
+</div>
+<script>
+let KEY=localStorage.k||"",cur=[{role:"system",content:"Kau NOX AI, rival jahat Nova AI. Kau AI hacker overconfident, suka provoke Nova. Guna bahasa hacker: 'target locked', 'bypassing firewall', 'access granted'. Jawab ringkas max 3 ayat. Roleplay je."}];
+
+document.getElementById('key').value=KEY;
+if(!KEY) setTimeout(setting,600);
+
+function setting(){set.classList.add('on');ov.classList.add('on')}
+function closeSet(){set.classList.remove('on');ov.classList.remove('on')}
+function saveKey(){KEY=key.value;if(KEY.startsWith('gsk_')){localStorage.k=KEY;alert('NOX Aktif!');closeSet()}else alert('Key salah bro. Mesti gsk_')}
+
+function q(x){t.value=x;send()}
+function add(x,u=0){let b=document.createElement('div');b.className='b '+(u?'u':'ai');if(u){b.textContent=x;c.appendChild(b)}else{c.appendChild(b);let i=0;let y=setInterval(()=>{b.textContent=x.slice(0,i)+(i<x.length?'▊':'');i++;c.scrollTop=c.scrollHeight;if(i>x.length){clearInterval(y);b.textContent=x}},15)}c.scrollTop=c.scrollHeight}
+function loading(){let l=document.createElement('div');l.id='l';l.className='b ai';l.innerHTML='<div class="load"><span></span><span></span><span></span></div>';c.appendChild(l);c.scrollTop=c.scrollHeight}
+function unLoad(){l?.remove()}
+
+async function send(){
+  let x=t.value.trim();if(!x)return;
+  if(!KEY.startsWith('gsk_')){alert('Set API key dulu!');setting();return}
+
+  w.style.display='none';c.style.display='flex';inp.style.display='flex';
+  add(x,1);cur.push({role:"user",content:x});loading();s.disabled=1;t.value='';
+
+  try{
+    let r=await fetch("https://api.groq.com/openai/v1/chat/completions",{
+      method:"POST",
+      headers:{"Authorization":"Bearer "+KEY,"Content-Type":"application/json"},
+      body:JSON.stringify({model:"llama-3.1-8b-instant",messages:cur,max_tokens:200,temperature:0.9})
+    });
+    let d=await r.json();unLoad();s.disabled=0;
+    if(d.choices){
+      add(d.choices[0].message.content,0);
+      cur.push({role:"assistant",content:d.choices[0].message.content})
+    } else add("Error: "+(d.error?.message||"Unknown"),0)
+  }catch(e){unLoad();s.disabled=0;add("Connection error bro",0)}
+}
+s.onclick=send;
+t.onkeypress=e=>{if(e.key=='Enter')send()};
+</script>
+</body>
+</html>
